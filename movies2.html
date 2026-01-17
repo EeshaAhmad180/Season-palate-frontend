@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOVIES - Seasons' Palette</title>
+  <link rel="icon" type="image/x-icon" href="favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: rgb(4, 4, 63);
+      --secondary-color: #00ddeb;
+      --accent-color: #8b00ff;
+      --bg-dark: rgb(4, 4, 63);
+      --text-light: #e0e0e0;
+      --shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --holo-bg: linear-gradient(45deg, rgba(4, 4, 63, 0.2), #00ddeb20, #8b00ff20);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-image: url('WhatsApp Image 2025-02-14 at 1.08.10 AM (1).jpeg');
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: cover;
+      margin: 0;
+    }
+
+    /* Navigation */
+    nav {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    ul.primary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    li.logo img {
+      height: 60px;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      animation: glowPulse 3s infinite ease-in-out;
+    }
+
+    li.logo img:hover {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 15px var(--primary-color));
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { filter: drop-shadow(0 0 5px var(--primary-color)); }
+      50% { filter: drop-shadow(0 0 15px var(--primary-color)); }
+    }
+
+    .link {
+      color: #fff;
+      text-decoration: none;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .link::after {
+      content: '';
+      position: absolute;
+      bottom: 10px;
+      left: 15px;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      transition: width 0.3s ease;
+    }
+
+    .link:hover::after, .link:focus::after {
+      width: calc(100% - 30px);
+    }
+
+    .link:hover, .link:focus {
+      color: var(--primary-color);
+      text-shadow: 0 0 10px var(--primary-color);
+      outline: none;
+    }
+
+    ul.sub {
+      position: absolute;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      width: 200px;
+      display: none;
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      top: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    ul.sub li {
+      display: block;
+    }
+
+    ul.sub li a {
+      padding: 10px 15px;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    ul.sub li:last-child a {
+      border-bottom: none;
+    }
+
+    ul.primary li:hover > ul,
+    ul.primary li:focus-within > ul {
+      display: block;
+    }
+
+    .search-container {
+      position: relative;
+    }
+
+    .search {
+      background: var(--glass-bg);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 40px 10px 20px;
+      border-radius: 25px;
+      color: #fff;
+      font-size: 14px;
+      width: 250px;
+      transition: all 0.3s ease;
+    }
+
+    .search::placeholder {
+      color: #aaa;
+    }
+
+    .search:focus {
+      width: 300px;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 15px var(--primary-color);
+      background: var(--holo-bg);
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .search:focus + .search-icon {
+      color: var(--primary-color);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 35px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+      transition: color 0.3s ease;
+    }
+
+    .search-clear.active {
+      display: block;
+    }
+
+    .search-clear:hover {
+      color: var(--primary-color);
+    }
+
+    .search-loading {
+      position: absolute;
+      right: 55px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--primary-color);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .search-loading.active {
+      display: block;
+    }
+
+    @keyframes spin {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border-radius: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      display: none;
+      z-index: 1000;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .search-results.active {
+      display: block;
+    }
+
+    .search-results ul {
+      list-style: none;
+    }
+
+    .search-results li {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.3s ease;
+    }
+
+    .search-results li:hover {
+      background: var(--holo-bg);
+    }
+
+    .search-results li:last-child {
+      border-bottom: none;
+    }
+
+    .search-results img {
+      width: 50px;
+      height: 75px;
+      object-fit: cover;
+      margin-right: 10px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .search-results a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      flex: 1;
+      transition: color 0.3s ease;
+    }
+
+    .search-results a:hover, .search-results a:focus {
+      color: var(--primary-color);
+    }
+
+    .search-results .no-results {
+      padding: 10px;
+      text-align: center;
+      color: #aaa;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+
+    .hamburger:hover {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+      ul.primary {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        padding: 20px;
+      }
+      ul.primary.active {
+        display: flex;
+      }
+      ul.sub {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        background: transparent;
+      }
+      .search {
+        width: 100%;
+        margin-top: 10px;
+      }
+      .search:focus {
+        width: 100%;
+      }
+      .search-results {
+        width: 100%;
+      }
+    }
+
+    /* Original Styles for Non-Navbar Elements */
+    .flexbox {
+      display: flex;
+      justify-content: space-evenly;
+      margin: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .img1 {
+      position: relative;
+      width: 250px;
+      height: 350px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .img1:hover {
+      transform: scale(1.05);
+    }
+
+    .sa {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.3s ease;
+    }
+
+    .img1:hover .sa {
+      filter: blur(4px);
+    }
+
+    .img1 a, .img1 button {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      color: white;
+      text-decoration: none;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.2em;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .img1:hover a, .img1:hover button {
+      opacity: 1;
+    }
+
+    .buy-btn {
+      background: #dc3545;
+    }
+
+    .buy-btn:hover {
+      background: #c82333;
+    }
+
+    @media (max-width: 768px) {
+      .img1 {
+        width: 200px;
+        height: 280px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .img1 {
+        width: 100%;
+        max-width: 300px;
+        height: 400px;
+      }
+    }
+
+    .pagenumber {
+      width: 15vw;
+      height: 40px;
+      line-height: 40px;
+      background-color: black;
+      position: relative;
+      margin: 50px auto;
+      top: auto;
+      left: auto;
+    }
+
+    .pagenumber ul {
+      display: flex;
+      padding: 0px;
+      margin: 0;
+      box-shadow: 0 10px 20px 0 black;
+    }
+
+    .pagenumber ul li a {
+      flex: 1;
+      list-style: none;
+      text-align: center;
+      position: relative;
+      font-size: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.5s ease;
+      cursor: pointer;
+      user-select: none;
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    .pagenumber ul li:hover {
+      background-color: rgb(5, 5, 85);
+      color: black;
+    }
+
+    .pagenumber ul li.active {
+      background-color: rgb(5, 5, 85);
+    }
+
+    .pagenumber ul li:hover:nth-of-type(2) ~ .bar, .pagenumber ul li.active:nth-of-type(2) ~ .bar {
+      left: 20%;
+    }
+
+    .pagenumber ul li:hover:nth-of-type(3) ~ .bar, .pagenumber ul li.active:nth-of-type(3) ~ .bar {
+      left: 40%;
+    }
+
+    .pagenumber ul li:hover:nth-of-type(4) ~ .bar, .pagenumber ul li.active:nth-of-type(4) ~ .bar {
+      left: 60%;
+    }
+
+    .pagenumber ul li:hover:nth-of-type(5) ~ .bar, .pagenumber ul li.active:nth-of-type(5) ~ .bar {
+      left: 80%;
+    }
+
+    .pagenumber ul .bar {
+      width: 20%;
+      background-color: aliceblue;
+      height: 3px;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      transition: 0.5s ease;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-family: "Ruslan Display";
+      font-style: normal;
+      font-variant: normal;
+      font-size: 100px;
+      font-weight: bold;
+    }
+
+    .site-footer {
+      background-color: #000;
+      color: #fff;
+      padding: 20px 40px;
+      font-family: Arial, sans-serif;
+      width: 100%;
+      box-sizing: border-box;
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+      transition: color 0.3s ease;
+      display: inline;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      color: #ccc;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .footer-inline-logo {
+      width: 100px;
+      height: 100px;
+      padding-right: 30px;
+    }
+
+    .footer-content p {
+      max-width: 800px;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    #paymentModal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: transparent;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px white;
+      z-index: 1000;
+      display: none;
+      text-align: center;
+    }
+
+    #paymentModal h2 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    #paymentModal p {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    #paymentModal img {
+      max-width: 200px;
+      height: auto;
+    }
+
+    #paymentModal .close-btn, #paymentModal .confirm-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 15px;
+      margin-right: 10px;
+    }
+
+    #paymentModal .close-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    #paymentModal .close-btn:hover {
+      background-color: #c82333;
+    }
+
+    #paymentModal .confirm-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    #paymentModal .confirm-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul class="primary">
+      <li class="logo"><img src="logotaha.png" alt="Seasons' Palette Logo"></li>
+      <li><a href="WEB.html" class="link">Home</a></li>
+      <li>
+        <a href="#" class="link" aria-haspopup="true" aria-expanded="false">Series</a>
+        <ul class="sub">
+          <li><a href="ANIME.HTML" class="link">Anime</a></li>
+          <li><a href="MOVIES.HTML" class="link">Movies</a></li>
+          <li><a href="KOREAN.html" class="link">Korean Series</a></li>
+          <li><a href="CHINESE.HTML" class="link">Chinese Series</a></li>
+          <li><a href="JAPANESE.HTML" class="link">Japanese Series</a></li>
+          <li><a href="AMERICAN SERIES.HTML" class="link">American Series</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html" class="link">SiteSneak</a></li>
+      <li><a href="favorites.html" class="link">Favourites</a></li>
+      <li><a href="login page.html" class="link">Login/Signup</a></li>
+      <li class="search-container">
+        <input type="search" class="search" aria-label="Search movies and series" placeholder="Search movies & series...">
+        <i class="fas fa-search search-icon"></i>
+        <span class="search-clear"><i class="fas fa-times"></i></span>
+        <span class="search-loading"></span>
+        <div class="search-results" role="listbox" aria-live="polite"></div>
+      </li>
+    </ul>
+    <div class="hamburger"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <h1>MOVIES</h1>
+
+  <div class="flexbox" id="movie-list">
+    <p class="no-items" style="display: none; color: white; font-size: 18px; text-align: center; width: 100%;">No movies available.</p>
+  </div>
+
+  <div class="pagenumber">
+    <ul id="pagination"></ul>
+  </div>
+
+  <div id="paymentModal" style="display: none;">
+    <h2>Payment Required</h2>
+    <p>Please scan the QR code to make a payment.</p>
+    <img id="paymentQRCode" src="https://via.placeholder.com/200?text=QR+Code" alt="Payment QR Code">
+    <button class="confirm-btn" onclick="confirmPayment()">Done Payment</button>
+    <button class="close-btn" onclick="closePaymentModal()">Close</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-links">
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms & Policies</a>
+      </div>
+    </div>
+    <div class="footer-content">
+      <img src="taha wala logo brightcolored.jpeg" alt="Seasons' Palette Logo" class="footer-inline-logo">
+      <p>
+        <strong>Seasons' Palette</strong> is your ultimate destination for exploring movies and series from around the globe.
+        From gripping thrillers to heartfelt dramas, action-packed adventures to charming comedies — we bring you a rich blend
+        of genres and cultures, all in one place. Whether you're into Bollywood blockbusters, Korean dramas, Hollywood hits, or
+        hidden international gems, Seasons' Palette curates the cinematic world for every mood and every season.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = "http://localhost:5000/api";
+    const BASE_URL = "http://localhost:5000";
+    const ITEMS_PER_PAGE = 20;
+    let currentPage = 1;
+    let allMovies = [];
+
+    async function fetchMovies(page = 1) {
+      try {
+        console.log("Fetching movies from:", `${API_BASE}/movies`);
+        const response = await fetch(`${API_BASE}/movies`);
+        console.log("Response status:", response.status);
+        if (!response.ok) throw new Error(`Failed to fetch movies: ${response.statusText}`);
+        const movies = await response.json();
+        console.log("Fetched movies:", movies);
+        allMovies = movies;
+        renderMovies(movies, page);
+        renderPagination(movies);
+      } catch (error) {
+        console.error("Error fetching movies:", error);
+        document.getElementById("movie-list").innerHTML = `<p class="error">Error loading movies: ${error.message}</p>`;
+      }
+    }
+
+    function renderMovies(movies, page) {
+      const movieList = document.getElementById("movie-list");
+      const noItems = movieList.querySelector(".no-items");
+      movieList.innerHTML = '<p class="no-items" style="display: none; color: white; font-size: 18px; text-align: center; width: 100%;">No movies available.</p>';
+      
+      if (movies.length === 0) {
+        noItems.style.display = "block";
+        return;
+      }
+
+      const start = (page - 1) * ITEMS_PER_PAGE;
+      const end = start + ITEMS_PER_PAGE;
+      const paginatedMovies = movies.slice(start, end);
+
+      paginatedMovies.forEach(movie => {
+        console.log("Movie thumbnail:", movie.thumbnail);
+        const div = document.createElement("div");
+        div.className = "img1";
+
+        const thumbnailUrl = movie.thumbnail || 'https://via.placeholder.com/250x350';
+        const title = movie.title || 'Untitled';
+        const isPaid = localStorage.getItem(`paid_movie_${movie._id}`) === 'true';
+
+        let content = '';
+        let videoLink = '#';
+        if (movie.requiresPayment && !isPaid) {
+          content = `<button class="buy-btn" onclick="showPaymentModal('${movie._id}')">Buy</button>`;
+        } else {
+          if (movie.videoUrl) {
+            const url = movie.videoUrl;
+            if (url.match(/\.(mp4|webm|ogg)$/i)) {
+              content = `<video width="160" controls>
+                           <source src="${url}" type="video/mp4">
+                           Your browser does not support the video tag.
+                         </video>`;
+              videoLink = url;
+            } else if (url.includes('youtube.com') || url.includes('youtu.be')) {
+              const videoId = url.includes('youtu.be')
+                ? url.split('/').pop()
+                : new URL(url).searchParams.get('v');
+              videoLink = `https://www.youtube.com/watch?v=${videoId}`;
+              content = title;
+            } else if (url.includes('vimeo.com')) {
+              videoLink = url;
+              content = title;
+            } else {
+              videoLink = url;
+              content = title;
+            }
+          } else {
+            content = `<span>${title}</span>`;
+          }
+        }
+
+        div.innerHTML = `
+          <img class="sa" src="${thumbnailUrl}" alt="${title}" onerror="this.src='https://via.placeholder.com/250x350'">
+          ${movie.requiresPayment && !isPaid ? content : (movie.videoUrl ? `<a href="${videoLink}" target="_blank">${content}</a>` : content)}
+        `;
+
+        movieList.appendChild(div);
+      });
+    }
+
+    function renderPagination(movies) {
+      const pagination = document.getElementById("pagination");
+      pagination.innerHTML = "";
+      const pageCount = Math.ceil(movies.length / ITEMS_PER_PAGE);
+
+      for (let i = 1; i <= pageCount; i++) {
+        const li = document.createElement("li");
+        li.className = i === currentPage ? "active" : "";
+        li.innerHTML = `<a href="#" onclick="changePage(${i}); return false;">${i}</a>`;
+        pagination.appendChild(li);
+      }
+
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      pagination.appendChild(bar);
+    }
+
+    function changePage(page) {
+      currentPage = page;
+      renderMovies(allMovies, page);
+      document.querySelectorAll(".pagenumber ul li").forEach((li, index) => {
+        li.className = index + 1 === page ? "active" : "";
+      });
+    }
+
+    function showPaymentModal(movieId) {
+      const modal = document.getElementById('paymentModal');
+      modal.dataset.movieId = movieId; // Store movieId for confirmPayment
+      modal.style.display = 'block';
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('paymentModal');
+      modal.style.display = 'none';
+      document.getElementById('paymentQRCode').src = 'https://via.placeholder.com/200?text=QR+Code';
+    }
+
+    function confirmPayment() {
+      const modal = document.getElementById('paymentModal');
+      const movieId = modal.dataset.movieId;
+      localStorage.setItem(`paid_movie_${movieId}`, 'true');
+      closePaymentModal();
+      fetchMovies(currentPage); // Refresh movie list to show video link
+    }
+
+    // Hamburger Menu
+    document.querySelector('.hamburger').addEventListener('click', () => {
+      document.querySelector('ul.primary').classList.toggle('active');
+      if (navigator.vibrate) navigator.vibrate(50);
+    });
+
+    // Search Functionality
+    let searchTimeout;
+    const searchInput = document.querySelector('.search');
+    const searchClear = document.querySelector('.search-clear');
+    const searchLoading = document.querySelector('.search-loading');
+    const searchResults = document.querySelector('.search-results');
+    searchInput.addEventListener('input', async (e) => {
+      clearTimeout(searchTimeout);
+      const query = e.target.value.trim();
+      searchResults.innerHTML = '';
+      searchLoading.classList.remove('active');
+      searchClear.classList.toggle('active', query.length > 0);
+
+      if (!query) {
+        searchResults.classList.remove('active');
+        return;
+      }
+
+      searchLoading.classList.add('active');
+      searchTimeout = setTimeout(async () => {
+        try {
+          const [moviesResponse, koreanResponse] = await Promise.all([
+            fetch(`http://localhost:5000/api/movies/search?q=${encodeURIComponent(query)}`)
+          ]);
+          const movies = await moviesResponse.json();
+          const results = [...movies];
+
+          if (results.length === 0) {
+            searchResults.innerHTML = '<p class="no-results">No results found</p>';
+            searchResults.classList.add('active');
+          } else {
+            searchResults.innerHTML = `<ul role="listbox">${results.map(item => {
+              const isPaid = localStorage.getItem(`paid_movie_${item._id}`) === 'true';
+              let link = '';
+              if (item.requiresPayment && !isPaid) {
+                link = `${item.category === 'MOVIES.HTML'}?id=${item._id}`;
+              } else if (item.videoUrl) {
+                const url = item.videoUrl;
+                if (url.match(/\.(mp4|webm|ogg)$/i)) {
+                  link = url;
+                } else if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                  const videoId = url.includes('youtu.be')
+                    ? url.split('/').pop()?.split('?')[0]
+                    : new URL(url).searchParams.get('v');
+                  link = videoId ? `https://www.youtube.com/watch?v=${videoId}` : url;
+                } else if (url.includes('vimeo.com')) {
+                  link = url;
+                } else {
+                  link = url;
+                }
+              } else {
+                link = `${item.category ===  'MOVIES.HTML'}?id=${item._id}`;
+              }
+              return `
+                <li role="option">
+                  <img src="${item.thumbnail || 'https://via.placeholder.com/50x75'}" alt="${item.title} thumbnail" loading="lazy">
+                  <a href="${link}" ${link.startsWith('http') ? 'target="_blank"' : ''}>${item.title}</a>
+                </li>
+              `;
+            }).join('')}</ul>`;
+            searchResults.classList.add('active');
+          }
+        } catch (error) {
+          console.error('Error searching:', error);
+          searchResults.innerHTML = '<p class="no-results">Search error</p>';
+          searchResults.classList.add('active');
+        } finally {
+          searchLoading.classList.remove('active');
+        }
+      }, 300);
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchResults.classList.remove('active');
+      searchClear.classList.remove('active');
+      searchInput.focus();
+      if (navigator.vibrate) navigator.vibrate(50);
+    });
+
+    // Hide Search Results on Click Outside
+    document.addEventListener('click', (e) => {
+      if (!document.querySelector('.search-container').contains(e.target)) {
+        searchResults.classList.remove('active');
+      }
+    });
+
+    fetchMovies();
+  </script>
+</body>
+</html>

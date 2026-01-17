@@ -1,0 +1,666 @@
+
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seasons' Palette Admin Panel - Korean</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-image: url('WhatsApp Image 2025-02-14 at 1.08.10 AM (1).jpeg');
+      background-color: #f0f0f0; /* Fallback */
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-size: 100% 100%;
+      margin: 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav {
+      background: rgb(4, 4, 63);
+      position: relative;
+      padding: 0px 20px;
+    }
+
+    .search {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: 0%;
+      margin-right: 20px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .link {
+      text-decoration: none;
+      color: #ffffff;
+      display: block;
+      padding: 25px 20px 22px 15px;
+    }
+
+    li {
+      float: left;
+      font-size: 15px;
+    }
+
+    ul:after {
+      clear: both;
+      display: block;
+    }
+
+    ul:before,
+    ul:after {
+      content: " ";
+      display: table;
+    }
+
+    ul.primary li a:hover {
+      color: #080808;
+    }
+
+    ul.sub {
+      position: absolute;
+      z-index: 999;
+      box-shadow: 2px 2px 0 #BEBEBE;
+      width: 150px;
+      display: none;
+      background: rgb(4, 4, 63);
+    }
+
+    ul.sub li {
+      float: none;
+      margin: 0;
+      text-align: left;
+      display: block;
+    }
+
+    ul.sub li a {
+      border-top: 1px solid #fff;
+      border-right: none;
+      padding: 10px 15px;
+      text-align: left;
+      color: #ffffff;
+      text-decoration: none;
+      display: block;
+    }
+
+    ul.sub li:last-child a {
+      border-bottom: none;
+    }
+
+    ul.primary li:hover ul {
+      display: block;
+    }
+
+    ul.primary li:hover a {
+      background: #080808;
+      color: #fffbfb;
+      text-shadow: none;
+    }
+
+    ul.primary li:hover > a {
+      color: #faf9f9;
+    }
+
+    ul.sub li a:hover {
+      color: #fff;
+      background: rgb(4, 4, 63);
+    }
+
+    .pannel {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2.5em;
+    }
+
+    .form-section, .list-section {
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px white;
+      margin-bottom: 30px;
+    }
+
+    .form-section h2, .list-section h2 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.5em;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .error-message {
+      color: red;
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .error-message.success {
+      color: green;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1em;
+    }
+
+    textarea {
+      grid-column: 1 / -1;
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background-color 0.3s;
+    }
+
+    .add-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .add-btn:hover {
+      background-color: #218838;
+    }
+
+    .update-btn {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .update-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .cancel-btn {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    .cancel-btn:hover {
+      background-color: #5a6268;
+    }
+
+    .edit-btn {
+      background-color: #ffc107;
+      color: black;
+      margin-right: 5px;
+    }
+
+    .edit-btn:hover {
+      background-color: #e0a800;
+    }
+
+    .delete-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background-color: #c82333;
+    }
+
+     table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid transparent;
+      color: white;
+    }
+
+    th {
+      background-color: transparent;
+      font-weight: bold;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: black;
+      color: white;
+    }
+
+    .no-items {
+      color: #666;
+      text-align: center;
+      padding: 20px;
+    }
+
+    li.logo img {
+      height: 65px;
+      padding-top: 0px;
+      display: block;
+    }
+
+    img {
+      height: 100px;
+      width: 100px;
+      border-radius: 5px;
+    }
+
+    .episodes-section {
+      grid-column: 1 / -1;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 4px;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .episode-entry {
+      display: grid;
+      grid-template-columns: 1fr 3fr 3fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .episode-entry input {
+      padding: 8px;
+    }
+
+    .remove-episode {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .remove-episode:hover {
+      background-color: #c82333;
+    }
+
+    .add-episode-btn {
+      background-color: #17a2b8;
+      color: white;
+      margin-top: 10px;
+    }
+
+    .add-episode-btn:hover {
+      background-color: #138496;
+    }
+
+    .episodes-list {
+      max-height: 100px;
+      overflow-y: auto;
+    }
+
+    .episodes-list li {
+      float: none;
+      color: white;
+      padding: 5px 0;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      th, td {
+        font-size: 0.9em;
+        padding: 8px;
+      }
+
+      .episode-entry {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    window.env = {
+      API_BASE: 'http://localhost:5000/api' // Replace with production URL
+    };
+  </script>
+
+  <nav>
+    <ul class="primary">
+      <li class="logo"><img src="logotaha.png" alt="Seasons' Palette Logo" /></li>
+      <li><a href="#" class="link" aria-haspopup="true" aria-expanded="false">SERIES</a>
+        <ul class="sub" role="menu">
+          <li><a href="Admin Anime.html" class="link" role="menuitem">ANIME</a></li>
+          <li><a href="Admin movies.html" class="link" role="menuitem">Movies</a></li>
+          <li><a href="Admin Cdramas.html" class="link" role="menuitem">CHINESE</a></li>
+          <li><a href="Admin kdramas.html" class="link" role="menuitem">KOREAN</a></li>
+          <li><a href="Admin American.html" class="link" role="menuitem">AMERICAN</a></li>
+        </ul>
+      </li>
+      
+    </ul>
+  </nav>
+
+  <div class="pannel">
+    <h1>KOREAN</h1>
+
+    <!-- Form Section -->
+    <div class="form-section">
+      <h2>Add New Item</h2>
+      <div id="form-error" class="error-message"></div>
+      <form id="kdrama-form" enctype="multipart/form-data">
+        <div class="form-grid">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" placeholder="Title" required>
+          <label for="type">Type</label>
+          <select id="type" name="type" required>
+            <option value="Movie">Movie</option>
+            <option value="Series">Series</option>
+          </select>
+          <label for="year">Year</label>
+          <input type="text" id="year" name="year" placeholder="Year" >
+          <label for="videoUrl">Video URL</label>
+          <input type="text" id="videoUrl" name="videoUrl" placeholder="Video URL">
+          <label for="thumbnail">Thumbnail</label>
+          <input type="file" id="thumbnail" name="thumbnail" accept="image/*" placeholder="Upload Thumbnail">
+          <label for="video">Video</label>
+          <input type="file" id="video" name="video" accept="video/*" placeholder="Upload Video">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Description"></textarea>
+          <div class="episodes-section">
+            <h3>Episodes (for Series)</h3>
+            <div id="episodes-container"></div>
+            <button type="button" class="add-episode-btn" onclick="addEpisodeField()">Add Episode</button>
+          </div>
+        </div>
+        <input type="hidden" id="edit-id" name="edit-id">
+        <input type="hidden" id="category" name="category" value="Korean">
+        <div>
+          <button type="submit" class="add-btn" id="add-btn">Add</button>
+          <button type="button" class="update-btn" id="update-btn" style="display: none;">Update</button>
+          <button type="button" class="cancel-btn" id="cancel-btn" style="display: none;">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Items List Section -->
+    <div class="list-section">
+      <h2>Items List</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Year</th>
+            <th>URL</th>
+            <th>Description</th>
+            <th>Episodes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="kdrama-table"></tbody>
+      </table>
+      <p class="no-items" style="display: none;">No items available.</p>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.env.API_BASE;
+
+    function showError(message, color = 'red') {
+      const errorDiv = document.getElementById('form-error');
+      errorDiv.textContent = message;
+      errorDiv.className = `error-message ${color === 'green' ? 'success' : ''}`;
+      errorDiv.style.display = 'block';
+      setTimeout(() => (errorDiv.style.display = 'none'), 5000);
+    }
+
+    function addEpisodeField(number = '', title = '', videoUrl = '', index = null) {
+      const container = document.getElementById('episodes-container');
+      const episodeDiv = document.createElement('div');
+      episodeDiv.className = 'episode-entry';
+      const idx = index ?? container.children.length;
+      episodeDiv.innerHTML = `
+        <input type="number" name="episode-number-${idx}" placeholder="Episode Number" value="${number}" min="1" required>
+        <input type="text" name="episode-title-${idx}" placeholder="Episode Title" value="${title}">
+        <input type="file" name="episode-video-${idx}" accept="video/*" placeholder="Upload Episode Video">
+        <input type="text" name="episode-videoUrl-${idx}" placeholder="Episode Video URL" value="${videoUrl}">
+        <button type="button" class="remove-episode" onclick="this.parentElement.remove()">Remove</button>
+      `;
+      container.appendChild(episodeDiv);
+    }
+
+    async function fetchKdramas(query = '') {
+      try {
+        const url = query ? `${API_BASE}/korean/search?q=${encodeURIComponent(query)}` : `${API_BASE}/korean`;
+        console.log('Fetching kdramas from:', url);
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Failed to fetch kdramas: ${response.statusText}`);
+        const kdramas = await response.json();
+        console.log('Fetched kdramas:', kdramas);
+        renderKdramas(kdramas);
+      } catch (error) {
+        console.error('Error fetching kdramas:', error);
+        showError('Failed to fetch kdramas.');
+      }
+    }
+
+    function renderKdramas(kdramas) {
+      console.log('Rendering kdramas:', kdramas);
+      const tbody = document.getElementById('kdrama-table');
+      const noItems = document.querySelector('.no-items');
+      tbody.innerHTML = '';
+      if (kdramas.length === 0) {
+        noItems.style.display = 'block';
+        console.log('No kdramas, showing no-items message');
+        return;
+      }
+      noItems.style.display = 'none';
+      kdramas.forEach(kdrama => {
+        const row = document.createElement('tr');
+        const episodesList = kdrama.episodes?.length
+          ? `<ul class="episodes-list">${kdrama.episodes.map(ep => `<li>Ep ${ep.number}: ${ep.title || '-'}</li>`).join('')}</ul>`
+          : '-';
+        row.innerHTML = `
+          
+          <td><img src="${kdrama.thumbnail ? `http://localhost:5000${kdrama.thumbnail}` : 'https://via.placeholder.com/100'}" alt="${kdrama.title}"></td>
+          <td>${kdrama.title}</td>
+          <td>${kdrama.type}</td>
+          <td>${kdrama.year}</td>
+          <td><a href="${kdrama.videoUrl || '#'}" target="_blank">${kdrama.videoUrl ? 'View' : '-'}</a></td>
+          <td>${kdrama.description || '-'}</td>
+          <td>${episodesList}</td>
+          <td>
+            <button class="edit-btn" onclick="editKorean('${kdrama._id}')">Edit</button>
+            <button class="delete-btn" onclick="deleteKorean('${kdrama._id}')">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    async function addKorean(formData) {
+      for (let [key, value] of formData.entries()) {
+        console.log(`FormData ${key}:`, value);
+      }
+      try {
+        const response = await fetch(`${API_BASE}/admin/korean`, {
+          method: 'POST',
+          body: formData,
+        });
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(`Failed to add kdrama: ${errorData.error || 'Unknown error'}`);
+        }
+        const result = await response.json();
+        console.log('Add kdrama response:', result);
+        await fetchKdramas();
+        document.getElementById('kdrama-form').reset();
+        document.getElementById('episodes-container').innerHTML = '';
+        showError('Kdrama added successfully.', 'green');
+      } catch (error) {
+        console.error('Error adding kdrama:', error);
+        showError(error.message);
+      }
+    }
+
+    async function updateKorean(id, formData) {
+      for (let [key, value] of formData.entries()) {
+        console.log(`FormData ${key}:`, value);
+      }
+      try {
+        const response = await fetch(`${API_BASE}/admin/korean/${id}`, {
+          method: 'PUT',
+          body: formData,
+        });
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(`Failed to update kdrama: ${errorData.error || 'Unknown error'}`);
+        }
+        const result = await response.json();
+        console.log('Update kdrama response:', result);
+        await fetchKdramas();
+        resetForm();
+        showError('Kdrama updated successfully.', 'green');
+      } catch (error) {
+        console.error('Error updating kdrama:', error);
+        showError(error.message);
+      }
+    }
+
+    async function deleteKorean(id) {
+      if (!confirm('Are you sure you want to delete this kdrama?')) return;
+      try {
+        const response = await fetch(`${API_BASE}/admin/korean/${id}`, {
+          method: 'DELETE',
+        });
+        if (!response.ok) throw new Error('Failed to delete kdrama');
+        console.log('Delete kdrama response:', await response.json());
+        await fetchKdramas();
+        showError('Kdrama deleted successfully.', 'green');
+      } catch (error) {
+        console.error('Error deleting kdrama:', error);
+        showError('Failed to delete kdrama.');
+      }
+    }
+
+    async function editKorean(id) {
+      try {
+        const response = await fetch(`${API_BASE}/korean/${id}`);
+        if (!response.ok) throw new Error('Failed to fetch kdrama');
+        const kdrama = await response.json();
+        console.log('Fetched kdrama for edit:', kdrama);
+        document.getElementById('edit-id').value = kdrama._id;
+        document.getElementById('title').value = kdrama.title;
+        document.getElementById('type').value = kdrama.type;
+        document.getElementById('year').value = kdrama.year;
+        document.getElementById('videoUrl').value = kdrama.videoUrl || '';
+        document.getElementById('description').value = kdrama.description || '';
+        document.getElementById('episodes-container').innerHTML = '';
+        if (kdrama.episodes?.length) {
+          kdrama.episodes.forEach((ep, i) => addEpisodeField(ep.number, ep.title, ep.videoUrl, i));
+        }
+        document.getElementById('add-btn').style.display = 'none';
+        document.getElementById('update-btn').style.display = 'inline-block';
+        document.getElementById('cancel-btn').style.display = 'inline-block';
+      } catch (error) {
+        console.error('Error fetching kdrama:', error);
+        showError('Failed to load kdrama for editing.');
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('kdrama-form').reset();
+      document.getElementById('edit-id').value = '';
+      document.getElementById('episodes-container').innerHTML = '';
+      document.getElementById('add-btn').style.display = 'inline-block';
+      document.getElementById('update-btn').style.display = 'none';
+      document.getElementById('cancel-btn').style.display = 'none';
+    }
+
+    document.getElementById('kdrama-form')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = document.getElementById('edit-id').value;
+      const formData = new FormData();
+      formData.append('title', document.getElementById('title').value);
+      formData.append('type', document.getElementById('type').value);
+      formData.append('year', document.getElementById('year').value);
+      formData.append('videoUrl', document.getElementById('videoUrl').value);
+      formData.append('description', document.getElementById('description').value);
+      formData.append('category', document.getElementById('category').value);
+      const thumbnail = document.getElementById('thumbnail').files[0];
+      const video = document.getElementById('video').files[0];
+      if (thumbnail) formData.append('thumbnail', thumbnail);
+      if (video) formData.append('video', video);
+
+      const episodesContainer = document.getElementById('episodes-container');
+      const episodeEntries = episodesContainer.getElementsByClassName('episode-entry');
+      const episodes = [];
+      const episodeNumbers = new Set();
+      let valid = true;
+      Array.from(episodeEntries).forEach((entry, index) => {
+        const number = entry.querySelector(`[name="episode-number-${index}"]`).value;
+        if (episodeNumbers.has(number)) {
+          valid = false;
+          showError('Duplicate episode numbers are not allowed.');
+          return;
+        }
+        episodeNumbers.add(number);
+        const title = entry.querySelector(`[name="episode-title-${index}"]`).value;
+        const videoUrl = entry.querySelector(`[name="episode-videoUrl-${index}"]`).value;
+        const videoFile = entry.querySelector(`[name="episode-video-${index}"]`).files[0];
+        episodes.push({ number, title, videoUrl });
+        if (videoFile) formData.append(`episode-video-${index}`, videoFile);
+      });
+      if (!valid) return;
+      formData.append('episodes', JSON.stringify(episodes));
+
+      if (id) {
+        await updateKorean(id, formData);
+      } else {
+        await addKorean(formData);
+      }
+    });
+
+    document.getElementById('cancel-btn')?.addEventListener('click', resetForm);
+
+    document.getElementById('search')?.addEventListener('input', e => {
+      fetchKdramas(e.target.value);
+    });
+
+    // Initial load
+    fetchKdramas();
+  </script>
+</body>
+</html>

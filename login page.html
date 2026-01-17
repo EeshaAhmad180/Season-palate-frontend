@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasons' Palette Login</title>
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+    <link rel="stylesheet" href="login page.css">
+    <script type="module" src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+<body>
+    <div class="container" id="containerr"> 
+        <div class="form-container">
+            <form id="loginForm" class="form">
+                <h2>Login</h2>
+                <span class="icon"><ion-icon name="mail"></ion-icon>
+                <input type="email" id="loginEmail" placeholder="Email" required></span>
+                <span id="icon" class="icon"><ion-icon name="lock"></ion-icon>
+                <input type="password" id="loginPassword" placeholder="Password" maxlength="70" required></span>
+                <button class="log" id="logg" type="submit">Login</button>
+                <div class="login-register">
+                    <h5>Don't have an account?<a href="Signup.html" class="register-link">Register</a></h5>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            try {
+                // Login request
+                const res = await fetch("http://localhost:5000/api/auth/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                if (!res.ok) {
+                    const error = await res.text();
+                    alert("Login failed: " + error);
+                    return;
+                }
+
+                const data = await res.json();
+                localStorage.setItem("token", data.token);
+
+                // Fetch user details
+                const meRes = await fetch("http://localhost:5000/api/auth/me", {
+                    headers: {
+                        Authorization: `Bearer ${data.token}`,
+                    },
+                });
+                if (!meRes.ok) {
+                    throw new Error("Failed to fetch user details");
+                }
+                const me = await meRes.json();
+                localStorage.setItem("userId", me._id); // Store user ID
+
+                // Get returnUrl and movieId from query parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                const returnUrl = urlParams.get("returnUrl") || (me.role === "admin" ? "MOVIES.HTML" : "./WEB.HTML");
+                const movieId = new URLSearchParams(decodeURIComponent(returnUrl)).get("movieId");
+
+                if (movieId) {
+                    // Confirm payment for the movie
+                    const purchaseRes = await fetch(`http://localhost:5000/api/movies/${movieId}/purchase`, {
+                        method: "POST",
+                        headers: {
+                            Authorization: `Bearer ${data.token}`,
+                            "Content-Type": "application/json",
+                        },
+                    });
+                    if (!purchaseRes.ok) {
+                        const error = await purchaseRes.json();
+                        alert("Failed to confirm payment: " + error.error);
+                    } else {
+                        alert("Payment confirmed! You can now watch the movie.");
+                    }
+                }
+
+                // Redirect to returnUrl or role-based page
+                window.location.href = decodeURIComponent(returnUrl);
+            } catch (err) {
+                alert("Something went wrong!");
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>

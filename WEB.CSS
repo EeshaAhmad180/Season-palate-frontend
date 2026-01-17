@@ -1,0 +1,166 @@
+
+ 
+      body {
+        background-image: url('WhatsApp Image 2025-02-14 at 1.08.10 AM (1).jpeg');
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        margin: 0;
+      }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+  
+     
+      nav {
+        background: rgb(4, 4, 63);
+        position: relative;
+        padding: 0px 20px;
+      }
+  
+      .search {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0%;
+        margin-right: 20px;
+        padding: 10px;
+        border-radius: 5px;
+      }
+  
+      .link {
+        text-decoration: none;
+        color: #ffffff;
+        display: block;
+        padding: 25px 20px 22px 15px;
+      }
+  
+      li {
+        float: left;
+        font-size: 15px;
+      }
+  
+      ul:after {
+        clear: both;
+      }
+  
+      ul:before,
+      ul:after {
+        content: " ";
+        display: table;
+      }
+  
+      ul.primary li a:hover {
+        color: #080808;
+      }
+  
+      ul.sub {
+        position: absolute;
+        z-index: 999;
+        box-shadow: 2px 2px 0 #BEBEBE;
+        width: 150px;
+        display: none;
+        background: rgb(4, 4, 63);
+      }
+  
+      ul.sub li {
+        float: none;
+        margin: 0;
+        text-align: left;
+        display: block;
+      }
+  
+      ul.sub li a {
+        border-top: 1px solid #fff;
+        border-right: none;
+        padding: 10px 15px;
+        text-align: left;
+        color: #ffffff;
+        text-decoration: none;
+        display: block;
+      }
+  
+      ul.sub li:last-child a {
+        border-bottom: none;
+      }
+  
+      ul.primary li:hover ul {
+        display: block;
+      }
+  
+      ul.primary li:hover a {
+        background: #080808;
+        color: #fffbfb;
+        text-shadow: none;
+      }
+  
+      ul.primary li:hover > a {
+        color: #faf9f9;
+      }
+  
+      ul.sub li a:hover {
+        color: #fff;
+        background: rgb(4, 4, 63);
+      }
+      .search {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 0%;
+        margin-right: 20px;
+        padding: 10px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: #fff;
+      }
+      .search-results ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+  
+      .search-results li {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+      }
+  
+      .search-results li a {
+        text-decoration: none;
+        color: #333;
+        display: block;
+      }
+  
+      .search-results li img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 8px;
+      }
+  
+      .search-results li h3 {
+        margin: 0 0 5px 0;
+        font-size: 16px;
+      }
+  
+      .search-results li p {
+        margin: 0;
+        font-size: 14px;
+        color: #666;
+      }
+  
+      .no-results, .error {
+        padding: 10px;
+        color: #666;
+        text-align: center;
+      }
+  
+      .error {
+        color: #d9534f;
+      }
+      li.logo img {
+        height: 65px;
+        padding-top: 0px;
+        display: block;
+      }

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment History</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow">
+    <nav class="container mx-auto px-4 py-4">
+      <ul class="flex space-x-6">
+        <li><a href="/movies.html" class="text-blue-600 hover:underline">MOVIES</a></li>
+        <li><a href="#" class="text-blue-600 hover:underline">SERIES</a></li>
+        <li><a href="#" class="text-blue-600 hover:underline">ANIME</a></li>
+        <li><a href="#" class="text-blue-600 hover:underline">JAPANESE</a></li>
+        <li><a href="#" class="text-blue-600 hover:underline">CHINESE</a></li>
+        <li><a href="#" class="text-blue-600 hover:underline">KOREAN</a></li>
+        <li><a href="#" class="text-blue-600 hover:underline">AMERICAN</a></li>
+        <li><a href="/favorites.html" class="text-blue-600 hover:underline">FAVORITES</a></li>
+        <li><a href="/payment_history.html" class="text-blue-600 hover:underline">PAYMENT HISTORY</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold mb-6">Payment History</h1>
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+      <table class="w-full">
+        <thead>
+          <tr class="bg-gray-200 text-gray-600 uppercase text-sm">
+            <th class="py-3 px-4 text-left">Movie Image</th>
+            <th class="py-3 px-4 text-left">Movie Title</th>
+            <th class="py-3 px-4 text-left">Purchase Date</th>
+            <th class="py-3 px-4 text-left">QR Code</th>
+            <th class="py-3 px-4 text-left">Status</th>
+          </tr>
+        </thead>
+        <tbody id="paymentTableBody">
+          <tr id="noPaymentsRow">
+            <td colspan="5" class="py-4 px-4 text-center text-gray-500">No payment history available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    // Check if user is authenticated
+    const token = localStorage.getItem("token");
+    if (!token) {
+      alert("Please log in to view your payment history.");
+      window.location.href = "/login.html";
+    }
+
+    // Fetch payment history
+    async function fetchPayments() {
+      try {
+        const response = await axios.get("http://localhost:5000/api/movies/payments/history", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const payments = response.data;
+        const tableBody = document.getElementById("paymentTableBody");
+        const noPaymentsRow = document.getElementById("noPaymentsRow");
+
+        if (payments.length === 0) {
+          noPaymentsRow.style.display = "table-row";
+        } else {
+          noPaymentsRow.style.display = "none";
+          tableBody.innerHTML = "";
+          payments.forEach((payment) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+              <td class="py-4 px-4"><img src="${payment.movieId.thumbnail}" alt="${payment.movieId.title}" class="w-16 h-16 object-cover rounded"></td>
+              <td class="py-4 px-4">${payment.movieId.title}</td>
+              <td class="py-4 px-4">${new Date(payment.createdAt).toLocaleDateString()}</td>
+              <td class="py-4 px-4"><img src="${payment.qrCodeUrl}" alt="QR Code" class="w-16 h-16"></td>
+              <td class="py-4 px-4">Completed</td>
+            `;
+            tableBody.appendChild(row);
+          });
+        }
+      } catch (error) {
+        console.error("Error fetching payment history:", error);
+        alert(error.response?.data?.error || "Failed to fetch payment history");
+        if (error.response?.status === 401) {
+          window.location.href = "/login.html";
+        }
+      }
+    }
+
+    // Initial fetch
+    fetchPayments();
+  </script>
+</body>
+</html>

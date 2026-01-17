@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+       <script type="module" src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons/ionicons.esm.js"></script>
+    <!-- <script src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons.js"></script> -->
+     <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-image:url(WhatsApp\ Image\ 2025-02-14\ at\ 1.08.10\ AM\ \(1\).jpeg) ; 
+      
+    }
+    
+    
+    .container {
+       
+        background-color:transparent;
+        backdrop-filter:blur(20px);
+        padding: 20px;
+        border-radius: 8px;
+        border: 2px solid black;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+        height: 400px;
+    }
+     
+    
+    .form-container {
+        text-align: justify;
+        
+        
+    }
+     .form-buttons {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+    }
+    
+    .form {
+        text-align: center;
+        display: flex;
+      flex-direction: column;     
+    }
+    h2 {
+        color: #f4f4f4;
+    }
+    h5 {
+        color: #f4f4f4;
+        
+    }
+    
+    .form input {
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    
+    .form button {
+        background-color: rgb(7, 7, 192);
+        color: white;
+        border: none;
+        margin-left: 45px;
+        padding: 10px;
+        width: 230px;
+        border-radius: 5px;
+        cursor: pointer;
+        
+    }
+     /* .remember-forgot {
+        color: white;
+        display: flex;
+        justify-content: space-between;
+      
+       
+    }  */
+    /* .remember-forgot a {
+        color: #f4f4f4;
+        text-decoration: none;
+        /* padding-top: 6px;
+        padding-bottom: 19px;   */
+    /* }  */
+    
+    /* .remember-forgot a:hover {
+        text-decoration: underline;
+    } */
+    
+    .login-register {
+        color: white; 
+        display: flex;
+        /* justify-content: space-between; */
+        padding-left: 45px;
+    } 
+    
+    .login-register a {
+        color: #f4f4f4;
+        text-decoration: none;
+        display: inline;
+        justify-content: center;
+        /* padding-top: 6px;
+        padding-bottom: 19px; */
+        /* padding-left: 45px;
+         */
+    }
+    .icon{
+        color: #f4f4f4;
+    }
+    
+    .login-register a:hover {
+        text-decoration: underline;
+    }
+    
+    .form button:hover {
+        background-color:black;
+    
+    }
+    
+    .hidden {
+        display: none;
+    }
+    #logg {
+        margin-top: 50px;
+    }
+    .register link {
+        justify-content: center;
+    }
+    
+    /* body{
+        background-image: url(HOMEPAGE.jpg);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: 100% 100%;
+        margin: 0;
+    }  */
+    /* .sa {
+        height: 50px;
+        width: 50px;
+        float: left;
+        display: inline;
+    
+    } */
+     
+    </style>
+</head>
+<body>
+ 
+        <div class="container" id="containerr"> 
+         <div class="form-container">
+            <form id="loginForm" class="form">
+                <h2> Admin Login</h2>
+                <span class="icon" ><ion-icon name="mail"></ion-icon>
+                <input type="email" id="loginEmail" placeholder="Email" required > </span>
+                <span id="icon" class="icon"><ion-icon name="lock"></ion-icon>
+                <input type="password" id="loginPassword" placeholder="Password" maxlength="70" required></span>
+                <!-- <h5>
+                <div class="remember-forgot">
+                    <label><input type="checkbox">Remember me </label>
+                    <a href="forget password.html">Forgot Password?</a>
+                </div> </h5> -->
+                <button class="log" id="logg" type="submit">Login</button>
+              
+            </form>
+        </div>
+    </div>
+    <!-- <script src="script.js"></script> -->
+     
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+        
+          const email = document.getElementById("loginEmail").value;
+          const password = document.getElementById("loginPassword").value;
+        
+          try {
+            const res = await fetch("http://localhost:5000/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password }),
+            });
+        
+            if (!res.ok) {
+              const error = await res.text();
+              alert("Login failed: " + error);
+              return;
+            }
+        
+            const data = await res.json();
+            localStorage.setItem("token", data.token);
+            alert("Login successful!");
+        
+            // Redirect based on role (requires /me endpoint to decode token)
+            const meRes = await fetch("http://localhost:5000/api/auth/me", {
+              headers: {
+                Authorization: `Bearer ${data.token}`,
+              },
+            });
+            const me = await meRes.json();
+            if (me.role === "admin") {
+              window.location.href = "./Admin movies.html";
+            } else {
+              window.location.href = "./Admin movies.html";
+            }
+          } catch (err) {
+            alert("Something went wrong!");
+            console.error(err);
+          }
+        });
+        </script>
+        
+   
+</body>
+</html>

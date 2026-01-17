@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitesneak - Seasons' Palette</title>
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff007a;
+            --secondary-color: #00ddeb;
+            --accent-color: #8b00ff;
+            --bg-dark: #0a0a1c;
+            --text-light: #e0e0e0;
+            --shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --holo-bg: linear-gradient(45deg, #ff007a20, #00ddeb20, #8b00ff20);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url('WhatsApp Image 2025-02-14 at 1.08.10 AM (1).jpeg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+            margin: 0;
+            color: var(--text-light);
+            line-height: 1.6;
+            position: relative;
+            animation: fadeInBody 1.2s ease-in;
+        }
+
+        @keyframes fadeInBody {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Particles */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        ul.primary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            list-style: none;
+        }
+
+        li.logo img {
+            height: 60px;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            animation: glowPulse 3s infinite ease-in-out;
+        }
+
+        li.logo img:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px var(--primary-color));
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { filter: drop-shadow(0 0 5px var(--primary-color)); }
+            50% { filter: drop-shadow(0 0 15px var(--primary-color)); }
+        }
+
+        .link {
+            color: #fff;
+            text-decoration: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .link::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .link:hover::after, .link:focus::after {
+            width: calc(100% - 30px);
+        }
+
+        .link:hover, .link:focus {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+            outline: none;
+        }
+
+        ul.sub {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            width: 200px;
+            display: none;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            top: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            list-style: none;
+        }
+
+        ul.sub li {
+            display: block;
+        }
+
+        ul.sub li a {
+            padding: 10px 15px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        ul.sub li:last-child a {
+            border-bottom: none;
+        }
+
+        ul.primary li:hover > ul,
+        ul.primary li:focus-within > ul {
+            display: block;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 40px 10px 20px;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 14px;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .search::placeholder {
+            color: #aaa;
+        }
+
+        .search:focus {
+            width: 300px;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px var(--primary-color);
+            background: var(--holo-bg);
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .search:focus + .search-icon {
+            color: var(--primary-color);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 14px;
+            cursor: pointer;
+            display: none;
+            transition: color 0.3s ease;
+        }
+
+        .search-clear.active {
+            display: block;
+        }
+
+        .search-clear:hover {
+            color: var(--primary-color);
+        }
+
+        .search-loading {
+            position: absolute;
+            right: 55px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--primary-color);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .search-loading.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-results ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .search-results li {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        .search-results li:hover {
+            background: var(--holo-bg);
+        }
+
+        .search-results li:last-child {
+            border-bottom: none;
+        }
+
+        .search-results img {
+            width: 50px;
+            height: 75px;
+            object-fit: cover;
+            margin-right: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-results a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            flex: 1;
+            transition: color 0.3s ease;
+        }
+
+        .search-results a:hover, .search-results a:focus {
+            color: var(--primary-color);
+        }
+
+        .search-results .no-results {
+            padding: 10px;
+            text-align: center;
+            color: #aaa;
+        }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #fff;
+            transition: color 0.3s ease;
+        }
+
+        .hamburger:hover {
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            ul.primary {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--glass-bg);
+                backdrop-filter: blur(15px);
+                padding: 20px;
+            }
+            ul.primary.active {
+                display: flex;
+            }
+            ul.sub {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                background: transparent;
+            }
+            .search {
+                width: 100%;
+                margin-top: 10px;
+            }
+            .search:focus {
+                width: 100%;
+            }
+            .search-results {
+                width: 100%;
+            }
+        }
+
+        /* Main Content */
+        .content-section {
+            margin: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .gap-3 {
+            gap: 12px;
+        }
+
+        .mb-4 {
+            margin-bottom: 16px;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .px-4 {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .py-2 {
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+
+        .border {
+            border: 1px solid #d1d5db;
+        }
+
+        .rounded-md {
+            border-radius: 6px;
+        }
+
+        .shadow {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .bg-blue-600 {
+            background-color: #2563eb;
+        }
+
+        .text-white {
+            color: white;
+        }
+
+        .px-6 {
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .hover\:bg-blue-700:hover {
+            background-color: #1d4ed8;
+        }
+
+        .transition {
+            transition: all 0.2s;
+        }
+
+        .w-screen {
+            width: 100%;
+        }
+
+        .h-screen {
+            height: 800px;
+        }
+
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-dark);
+            padding: 40px 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInFooter 0.5s ease forwards;
+            animation-delay: calc(0.1s * var(--index));
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInFooter 0.5s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .footer-inline-logo {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 0 15px var(--primary-color));
+            animation: glowPulse 3s infinite ease-in-out;
+        }
+
+        .footer-content p {
+            font-size: 14px;
+            color: var(--text-light);
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 20px;
+            margin: 0 10px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInFooter 0.5s ease forwards;
+            animation-delay: calc(0.1s * var(--index));
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        @keyframes slideInFooter {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .newsletter {
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInFooter 0.5s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .newsletter input {
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            width: 200px;
+            background: var(--glass-bg);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .newsletter input::placeholder {
+            color: #aaa;
+        }
+
+        .newsletter button {
+            padding: 10px 20px;
+            border: none;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.3s ease;
+        }
+
+        .newsletter button:hover::before {
+            left: 100%;
+        }
+
+        .newsletter button:hover {
+            background: var(--secondary-color);
+            box-shadow: 0 0 20px var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .newsletter input {
+                width: 100%;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            .newsletter button {
+                width: 100%;
+                border-radius: 5px;
+            }
+            .content-section {
+                margin: 10px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul class="primary">
+            <li class="logo"><img src="logotaha.png" alt="Seasons' Palette Logo"></li>
+            <li><a href="WEB.HTML" class="link">Home</a></li>
+            <li>
+                <a href="#" class="link" aria-haspopup="true" aria-expanded="false">Series</a>
+                <ul class="sub">
+                    <li><a href="MOVIES.HTML" class="link">Movies</a></li>
+                    <li><a href="KOREAN.HTML" class="link">Korean Series</a></li>
+                    <li><a href="CHINESE.HTML" class="link">Chinese Series</a></li>
+                    <li><a href="JAPANESE.HTML" class="link">Japanese Series</a></li>
+                    <li><a href="AMERICAN SERIES.HTML" class="link">American Series</a></li>
+                    <li><a href="ANIME.HTML" class="link">Anime</a></li>
+                </ul>
+            </li>
+            <li><a href="index.html" class="link">SiteSneak</a></li>
+            <li><a href="favorites.html" class="link">Favourites</a></li>
+            <li><a href="login page.html" class="link">Login/Signup</a></li>
+            <li class="search-container">
+                <input type="search" class="search" aria-label="Search SiteSneak" placeholder="Search SiteSneak...">
+                <i class="fas fa-search search-icon"></i>
+                <span class="search-clear"><i class="fas fa-times"></i></span>
+                <span class="search-loading"></span>
+                <div class="search-results" role="listbox" aria-live="polite"></div>
+            </li>
+        </ul>
+        <div class="hamburger"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="content-section">
+            <form id="embed-form" class="flex justify-center gap-3 mb-4">
+                <input
+                    type="text"
+                    id="site-url"
+                    class="w-full px-4 py-2 border rounded-md shadow"
+                    placeholder="Paste website URL (e.g., https://www.todaypk.com.pk/)"
+                    required
+                />
+                <button
+                    type="submit"
+                    class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+                >
+                    Embed
+                </button>
+            </form>
+
+            <iframe
+                id="embed-frame"
+                class="w-screen h-screen border rounded shadow"
+                src=""
+            ></iframe>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="contact.html" style="--index: 1;">Contact</a>
+                <a href="terms.html" style="--index: 2;">Terms & Policies</a>
+            </div>
+            <div class="social-icons">
+                <a href="#" style="--index: 1;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="--index: 2;"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="--index: 3;"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-content">
+            <img src="logotaha.png" alt="Seasons' Palette Logo" class="footer-inline-logo">
+            <p>
+                <strong>Seasons' Palette</strong> is your ultimate destination for global movies and series.
+                Discover gripping thrillers, heartfelt dramas, action-packed adventures, and charming comedies
+                from Bollywood, Korean dramas, Hollywood, and more.
+            </p>
+        </div>
+        <div class="newsletter">
+            <input type="email" placeholder="Subscribe to our newsletter" aria-label="Email for newsletter">
+            <button>Subscribe</button>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+    <script>
+        // Particle Effect
+        tsParticles.load("particles-js", {
+            particles: {
+                number: { value: window.innerWidth < 768 ? 40 : 60, density: { enable: true, value_area: 800 } },
+                color: { value: ["#ff007a", "#00ddeb", "#8b00ff"] },
+                shape: { type: "circle" },
+                opacity: { value: 0.3, random: true },
+                size: { value: 2, random: true },
+                move: { enable: true, speed: 0.3, direction: "none", random: true }
+            },
+            interactivity: {
+                events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" } },
+                modes: { repulse: { distance: 100, duration: 0.4 }, push: { quantity: 4 } }
+            }
+        });
+
+        // Hamburger Menu
+        document.querySelector('.hamburger').addEventListener('click', () => {
+            document.querySelector('ul.primary').classList.toggle('active');
+            if (navigator.vibrate) navigator.vibrate(50);
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.footer');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // Search Functionality
+        let searchTimeout;
+        const searchInput = document.querySelector('.search');
+        const searchClear = document.querySelector('.search-clear');
+        const searchLoading = document.querySelector('.search-loading');
+        const searchResults = document.querySelector('.search-results');
+        searchInput.addEventListener('input', async (e) => {
+            clearTimeout(searchTimeout);
+            const query = e.target.value.trim();
+            searchResults.innerHTML = '';
+            searchLoading.classList.remove('active');
+            searchClear.classList.toggle('active', query.length > 0);
+
+            if (!query) {
+                searchResults.classList.remove('active');
+                return;
+            }
+
+            searchLoading.classList.add('active');
+            searchTimeout = setTimeout(async () => {
+                try {
+                    const response = await fetch(`http://localhost:5000/api/sitesneak/search?q=${encodeURIComponent(query)}`);
+                    const results = await response.json();
+
+                    if (results.length === 0) {
+                        searchResults.innerHTML = '<p class="no-results">No results found</p>';
+                    } else {
+                        searchResults.innerHTML = `<ul role="listbox">${results.map(item => `
+                            <li role="option">
+                                <img src="${item.thumbnail || 'https://via.placeholder.com/50x75'}" alt="${item.title} thumbnail" loading="lazy">
+                                <a href="index.html?id=${item._id}">${item.title}</a>
+                            </li>
+                        `).join('')}</ul>`;
+                    }
+                    searchResults.classList.add('active');
+                } catch (error) {
+                    console.error('Error searching:', error);
+                    searchResults.innerHTML = '<p class="no-results">Search error</p>';
+                    searchResults.classList.add('active');
+                } finally {
+                    searchLoading.classList.remove('active');
+                }
+            }, 300);
+        });
+
+        searchClear.addEventListener('click', () => {
+            searchInput.value = '';
+            searchResults.classList.remove('active');
+            searchClear.classList.remove('active');
+            searchInput.focus();
+            if (navigator.vibrate) navigator.vibrate(50);
+        });
+
+        // Hide Search Results on Click Outside
+        document.addEventListener('click', (e) => {
+            if (!document.querySelector('.search-container').contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // Embed Form
+        const form = document.getElementById("embed-form");
+        const input = document.getElementById("site-url");
+        const iframe = document.getElementById("embed-frame");
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const url = input.value.trim();
+            if (url) {
+                iframe.src = `http://localhost:3000/proxy?url=${encodeURIComponent(url)}`;
+            }
+        });
+
+        // Load TodayPK by default
+        iframe.src = `http://localhost:3000/proxy?url=${encodeURIComponent("https://www.todaypk.com.pk/")}`;
+    </script>
+</body>
+</html>
